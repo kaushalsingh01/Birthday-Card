@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -96,6 +97,7 @@
             font-size: 3.2rem;
             margin-bottom: 4px;
         }
+
         .hidden-message .reveal-text {
             font-size: 1.4rem;
             font-weight: 800;
@@ -105,6 +107,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+
         .hidden-message .hint {
             font-size: 0.8rem;
             color: #444;
@@ -118,6 +121,7 @@
             align-items: center;
             gap: 12px;
         }
+
         .progress-bar-bg {
             flex: 1;
             height: 6px;
@@ -125,6 +129,7 @@
             border-radius: 10px;
             overflow: hidden;
         }
+
         .progress-fill {
             height: 100%;
             width: 0%;
@@ -132,6 +137,7 @@
             border-radius: 10px;
             transition: width 0.15s ease;
         }
+
         .progress-text {
             font-size: 0.8rem;
             font-weight: 700;
@@ -139,6 +145,7 @@
             min-width: 38px;
         }
 
+        /* --- MODAL FIXES --- */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -152,8 +159,8 @@
             align-items: center;
             z-index: 999;
             padding: 20px;
-            animation: fadeIn 0.5s ease;
         }
+
         .modal-overlay.active {
             display: flex;
         }
@@ -168,7 +175,8 @@
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
             transform: scale(0.9);
             animation: popIn 0.4s ease forwards;
-            /* Fix for mobile tap scrolling */;
+            /* This makes the whole box feel clickable for the keyboard */
+            cursor: default;
         }
 
         .modal-box .emoji-big {
@@ -176,11 +184,13 @@
             display: block;
             margin-bottom: 4px;
         }
+
         .modal-box h2 {
             font-size: 1.8rem;
             color: #1a1a2e;
             margin-bottom: 8px;
         }
+
         .modal-box p {
             color: #555;
             font-size: 1rem;
@@ -188,22 +198,37 @@
             line-height: 1.5;
         }
 
+        /* The input wrapper makes it obvious where to tap */
+        .input-wrapper {
+            width: 100%;
+            padding: 4px;
+            background: #f0f0f0;
+            border-radius: 60px;
+            transition: 0.2s;
+            cursor: text;
+            border: 2px solid transparent;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #d4af37;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+        }
+
         .modal-box input {
             width: 100%;
             padding: 16px 20px;
-            border: 2px solid #e0e0e0;
+            border: none;
+            background: transparent;
             border-radius: 60px;
             font-size: 1rem;
             outline: none;
-            transition: 0.2s;
             text-align: center;
             -webkit-user-select: text;
             user-select: text;
             touch-action: manipulation;
-        }
-        .modal-box input:focus {
-            border-color: #d4af37;
-            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+            /* Important for mobile keyboard */
+            inputmode: text;
         }
 
         .btn-primary {
@@ -221,13 +246,11 @@
             box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
             touch-action: manipulation;
         }
-        .btn-primary:hover {
-            transform: scale(1.02);
-            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.5);
-        }
+
         .btn-primary:active {
             transform: scale(0.96);
         }
+
         .btn-secondary {
             margin-top: 10px;
             background: #eef2f6;
@@ -242,7 +265,8 @@
             transition: 0.2s;
             touch-action: manipulation;
         }
-        .btn-secondary:hover {
+
+        .btn-secondary:active {
             background: #d4af37;
             color: white;
         }
@@ -255,16 +279,19 @@
             display: none;
             border: 2px dashed #d4af37;
         }
+
         .gift-reveal.show {
             display: block;
             animation: fadeIn 0.6s ease;
         }
+
         .gift-reveal .gift-label {
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #888;
         }
+
         .gift-reveal .gift-text {
             font-size: 1.4rem;
             font-weight: 800;
@@ -285,24 +312,23 @@
             word-break: break-word;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
-        .wish-display strong {
-            font-style: normal;
-            color: #b8860b;
-        }
 
         @keyframes fadeIn {
             from {
                 opacity: 0;
             }
+
             to {
                 opacity: 1;
             }
         }
+
         @keyframes popIn {
             0% {
                 transform: scale(0.8);
                 opacity: 0;
             }
+
             100% {
                 transform: scale(1);
                 opacity: 1;
@@ -314,21 +340,26 @@
                 padding: 12px;
                 border-radius: 32px;
             }
+
             .card {
                 padding: 16px;
             }
+
             h1 {
                 font-size: 1.3rem;
             }
+
             .modal-box {
                 padding: 28px 20px;
             }
+
             .modal-box h2 {
                 font-size: 1.5rem;
             }
         }
     </style>
 </head>
+
 <body>
 
     <div class="card-container">
@@ -360,9 +391,16 @@
         <div class="modal-box" id="modalBox">
             <span class="emoji-big">🕯️</span>
             <h2>Make a Wish!</h2>
-            <p id="modalPrompt">What's your biggest wish this year, <strong>Friend</strong>?<br /><small style="color:#999;">(Tap the box below to type!)</small></p>
+            <p id="modalPrompt">
+                What's your biggest wish this year, <strong>Friend</strong>?<br />
+                <small style="color:#999;">👇 Tap the box below to type</small>
+            </p>
 
-            <input type="text" id="wishInput" placeholder="e.g. Travel the world 🌍" maxlength="100" />
+            <!-- Wrapper makes tapping easier -->
+            <div class="input-wrapper" id="inputWrapper">
+                <input type="text" id="wishInput" placeholder="e.g. Travel the world 🌍" maxlength="100"
+                    inputmode="text" autocomplete="off" />
+            </div>
 
             <button class="btn-primary" id="submitWishBtn">✨ Grant My Wish ✨</button>
 
@@ -380,11 +418,11 @@
     </div>
 
     <script>
-        (function() {
+        (function () {
             // ================================================================
-            //  🛠️ 1. CUSTOMIZE THESE FOR YOUR FRIEND
+            //  🛠️ CUSTOMIZE THESE
             // ================================================================
-            const FRIEND_NAME = "Mrs. HR Akankasha Dadhichi 🥰"; 
+            const FRIEND_NAME = "Mrs. HR Akankasha Dadhichi 🥰";
 
             const GIFT_LIST = [
                 // "🍕 A pizza night, fully paid by me!",
@@ -398,16 +436,10 @@
             ];
 
             // ================================================================
-            //  🛠️ 2. SET UP HOW YOU WANT TO RECEIVE THE WISH
+            //  🛠️ SET UP HOW YOU RECEIVE THE WISH (Optional)
             // ================================================================
-            // OPTION A: Get it via Email (FREE) - Go to Web3Forms.com, get a free Access Key, paste it below.
             const WEB3FORMS_ACCESS_KEY = "2072a767-016a-4759-bafe-4a3216f921e9";
-
-            // OPTION B: Get it via Discord - Create a Webhook in your Discord server and paste the URL below.
-            const DISCORD_WEBHOOK_URL = ""; // PASTE YOUR DISCORD WEBHOOK URL HERE
-
-            // ================================================================
-            //  DO NOT EDIT BELOW THIS LINE
+            const DISCORD_WEBHOOK_URL = ""; // Discord Webhook URL
             // ================================================================
 
             const canvas = document.getElementById('scratchCanvas');
@@ -427,7 +459,7 @@
             const wishTextContent = document.getElementById('wishTextContent');
             const copyBtn = document.getElementById('copyWishBtn');
 
-            // --- Scratch Card Logic ---
+            // --- Scratch Card Logic (Unchanged, works perfectly) ---
             function resizeCanvas() {
                 const rect = wrapper.getBoundingClientRect();
                 canvas.width = rect.width;
@@ -448,7 +480,6 @@
                 gradient.addColorStop(1, '#d4af37');
                 ctx.fillStyle = gradient;
                 ctx.fillRect(0, 0, w, h);
-
                 ctx.strokeStyle = 'rgba(255,255,255,0.15)';
                 ctx.lineWidth = 2;
                 for (let i = 0; i < 20; i++) {
@@ -457,7 +488,6 @@
                     ctx.lineTo(Math.random() * w, Math.random() * h);
                     ctx.stroke();
                 }
-
                 ctx.fillStyle = 'rgba(60, 40, 20, 0.4)';
                 ctx.font = `bold ${Math.min(w, h) * 0.1}px sans-serif`;
                 ctx.textAlign = 'center';
@@ -517,7 +547,6 @@
                     ctx.fillStyle = '#fff';
                     ctx.fillRect(0, 0, canvas.width, canvas.height);
                     ctx.globalCompositeOperation = 'source-over';
-                    // Open modal after a tiny delay for smooth UX
                     setTimeout(openModal, 400);
                 }
             }
@@ -527,29 +556,34 @@
                 progressText.textContent = Math.min(100, val) + '%';
             }
 
-            // --- Canvas Events ---
-            function onStart(e) { e.preventDefault(); if (isRevealed) return;
-                isDrawing = true; const pos = getPos(e); scratch(pos.x, pos.y); }
+            canvas.addEventListener('mousedown', function (e) {
+                e.preventDefault(); if (isRevealed) return;
+                isDrawing = true; const pos = getPos(e); scratch(pos.x, pos.y);
+            });
+            window.addEventListener('mousemove', function (e) {
+                if (!isDrawing || isRevealed) return; const pos = getPos(e);
+                scratch(pos.x, pos.y);
+            });
+            window.addEventListener('mouseup', function (e) { isDrawing = false; });
+            canvas.addEventListener('touchstart', function (e) {
+                e.preventDefault(); if (isRevealed) return;
+                isDrawing = true; const pos = getPos(e); scratch(pos.x, pos.y);
+            }, { passive: false });
+            window.addEventListener('touchmove', function (e) {
+                if (!isDrawing || isRevealed) return; const pos = getPos(e);
+                scratch(pos.x, pos.y);
+            }, { passive: false });
+            window.addEventListener('touchend', function (e) { isDrawing = false; }, { passive: false });
 
-            function onMove(e) { e.preventDefault(); if (!isDrawing || isRevealed) return; const pos = getPos(e);
-                scratch(pos.x, pos.y); }
+            // ================================================================
+            // ✅ THE BULLETPROOF MOBILE FIX FOR THE WISH FORM
+            // ================================================================
 
-            function onEnd(e) { e.preventDefault();
-                isDrawing = false; }
-
-            canvas.addEventListener('mousedown', onStart);
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('mouseup', onEnd);
-            canvas.addEventListener('touchstart', onStart, { passive: false });
-            window.addEventListener('touchmove', onMove, { passive: false });
-            window.addEventListener('touchend', onEnd, { passive: false });
-
-            // --- Modal Logic (FIXED for Mobile) ---
+            // 1. Open modal (just shows it, DOES NOT try to focus)
             function openModal() {
                 modalPrompt.innerHTML =
-                    `What's your biggest wish this year, <strong>${FRIEND_NAME}</strong>?<br /><small style="color:#999;">(Tap the box below to type!)</small>`;
+                    `What's your biggest wish this year, <strong>${FRIEND_NAME}</strong>?<br /><small style="color:#999;">👇 Tap the box below to type</small>`;
                 modal.classList.add('active');
-                // Reset UI
                 giftReveal.classList.remove('show');
                 submitBtn.textContent = '✨ Grant My Wish ✨';
                 wishInput.value = '';
@@ -557,33 +591,42 @@
                 wishDisplay.style.display = 'none';
                 copyBtn.style.display = 'none';
 
-                // ✅ MOBILE FIX: Focus the input when user taps ANYWHERE inside the white modal box (but not the button)
-                // This ensures a direct user gesture triggers the keyboard.
-                const focusHandler = function(e) {
-                    // Ignore clicks on buttons so they don't steal focus
-                    if (e.target.closest('.btn-primary') || e.target.closest('.btn-secondary')) {
-                        return;
-                    }
-                    wishInput.focus();
-                    // Remove listener after first tap so it doesn't interfere with buttons later
-                    modalBox.removeEventListener('click', focusHandler);
-                    modalBox.removeEventListener('touchstart', focusHandler);
-                };
-                modalBox.addEventListener('click', focusHandler);
-                modalBox.addEventListener('touchstart', focusHandler, { passive: true });
-
-                // Also allow tapping the input directly (native behavior)
+                // Log to console so you can debug if needed
+                console.log("Modal opened. Tap the input box to type.");
             }
+
+            // 2. Focus the input ONLY when the user physically taps the modal box or input wrapper.
+            // This ensures a DIRECT user gesture triggers the keyboard.
+            function focusWishInput(e) {
+                // If they clicked a button, do NOT steal focus.
+                if (e.target.closest('button')) {
+                    return;
+                }
+                // Otherwise, focus the input!
+                console.log("✅ User tapped modal, focusing input...");
+                wishInput.focus();
+            }
+
+            // Attach the focus trigger to the modal box and the input wrapper.
+            // Using 'click' works for both mouse and touch on modern mobile browsers.
+            modalBox.addEventListener('click', focusWishInput);
+
+            // Also explicitly let the input handle its own click natively,
+            // but our listener ensures the whole box is a target.
+
+            // 3. Close modal when tapping background (only after gift is shown)
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal && giftReveal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
 
             function closeModal() {
                 modal.classList.remove('active');
             }
 
-            // --- Send Wish to YOU ---
+            // --- Send Wish (Email/Discord) ---
             function sendWishToYou(wish) {
-                let payload = { name: FRIEND_NAME, wish: wish };
-
-                // 1. Send via Web3Forms (Email)
                 if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.length > 5) {
                     fetch("https://api.web3forms.com/submit", {
                         method: "POST",
@@ -594,76 +637,57 @@
                             message: `🎂 Birthday Wish from ${FRIEND_NAME}: "${wish}"`,
                             subject: `🎉 ${FRIEND_NAME} made a wish!`
                         })
-                    }).then(res => res.json())
-                      .then(data => console.log("Web3Forms Success:", data))
-                      .catch(err => console.warn("Web3Forms Error (check your key):", err));
+                    }).then(res => res.json()).then(data => console.log("Web3Forms Success:", data))
+                        .catch(err => console.warn("Web3Forms Error:", err));
                 }
-
-                // 2. Send via Discord Webhook
                 if (DISCORD_WEBHOOK_URL && DISCORD_WEBHOOK_URL.startsWith("https://")) {
                     fetch(DISCORD_WEBHOOK_URL, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             content: `🎂 **${FRIEND_NAME}** just made a wish!`,
-                            embeds: [{
-                                title: "✨ The Wish",
-                                description: `"${wish}"`,
-                                color: 0xd4af37,
-                                footer: { text: "Birthday Scratch Card" }
-                            }]
+                            embeds: [{ title: "✨ The Wish", description: `"${wish}"`, color: 0xd4af37 }]
                         })
-                    }).then(() => console.log("Discord Success"))
-                      .catch(err => console.warn("Discord Error:", err));
+                    }).then(() => console.log("Discord Success")).catch(err => console.warn("Discord Error:", err));
                 }
-
-                // If no webhook is set, show the copy button as a fallback.
                 if (!WEB3FORMS_ACCESS_KEY && !DISCORD_WEBHOOK_URL) {
                     copyBtn.style.display = 'block';
                 }
             }
 
             // --- Submit Wish ---
-            submitBtn.addEventListener('click', function(e) {
+            submitBtn.addEventListener('click', function (e) {
                 e.preventDefault();
                 if (submitBtn.disabled) return;
                 const wish = wishInput.value.trim();
                 if (wish === '') {
                     wishInput.style.borderColor = '#ff6b6b';
                     wishInput.placeholder = 'Please type a wish! 🙏';
+                    // Focus immediately so they can type
+                    wishInput.focus();
                     setTimeout(() => {
-                        wishInput.style.borderColor = '#e0e0e0';
+                        wishInput.style.borderColor = 'transparent';
                         wishInput.placeholder = 'e.g. Travel the world 🌍';
                     }, 2000);
-                    // Focus input again so they can type
-                    wishInput.focus();
                     return;
                 }
 
                 submitBtn.disabled = true;
-                submitBtn.textContent = '🪄 Sending your wish...';
-
-                // SEND THE WISH TO YOU
+                submitBtn.textContent = '🪄 Sending...';
                 sendWishToYou(wish);
 
-                // Display the wish back to them
                 wishTextContent.textContent = `"${wish}"`;
                 wishDisplay.style.display = 'block';
 
-                // Show Gift
                 const randomGift = GIFT_LIST[Math.floor(Math.random() * GIFT_LIST.length)];
                 giftText.textContent = randomGift;
 
                 setTimeout(() => {
                     giftReveal.classList.add('show');
                     submitBtn.textContent = '🎉 Wish Granted! 🎉';
-
-                    // Confetti!
                     confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
                     confetti({ particleCount: 100, spread: 100, origin: { y: 0.5, x: 0.2 } });
                     confetti({ particleCount: 100, spread: 100, origin: { y: 0.5, x: 0.8 } });
-
-                    // Hide copy button if email/discord is set, else show it
                     if (WEB3FORMS_ACCESS_KEY || DISCORD_WEBHOOK_URL) {
                         copyBtn.style.display = 'none';
                     } else {
@@ -672,46 +696,29 @@
                 }, 600);
             });
 
-            // --- Copy Fallback (Works on Mobile too) ---
-            copyBtn.addEventListener('click', function() {
+            // --- Copy Fallback ---
+            copyBtn.addEventListener('click', function () {
                 const wish = wishTextContent.textContent.replace(/"/g, '');
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(`Wish from ${FRIEND_NAME}: ${wish}`).then(() => {
-                        copyBtn.textContent = '✅ Copied! Paste it to me!';
-                        setTimeout(() => { copyBtn.textContent = '📋 Copy Wish to Clipboard'; }, 3000);
-                    }).catch(() => {
-                        alert('Copy failed! Just manually select the wish text above.');
+                        copyBtn.textContent = '✅ Copied!';
+                        setTimeout(() => { copyBtn.textContent = '📋 Copy Wish'; }, 3000);
                     });
                 } else {
-                    alert('Copy failed! Just manually select the wish text above.');
+                    alert('Select the wish text above and copy it manually!');
                 }
             });
 
-            // Close modal when clicking on the dark background, but only after gift is revealed
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal && giftReveal.classList.contains('show')) {
-                    closeModal();
-                }
-            });
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.classList.contains('active') && giftReveal.classList.contains('show')) {
-                    closeModal();
-                }
-            });
-
-            // --- Init ---
+            // --- Init Canvas ---
             function init() {
                 resizeCanvas();
                 if (canvas.width > 0) drawScratchLayer();
             }
-
             let resizeTimeout;
-            window.addEventListener('resize', function() {
+            window.addEventListener('resize', function () {
                 clearTimeout(resizeTimeout);
                 resizeTimeout = setTimeout(init, 200);
             });
-
             init();
             if (canvas.width === 0) setTimeout(init, 100);
 
@@ -720,4 +727,5 @@
     </script>
 
 </body>
+
 </html>
