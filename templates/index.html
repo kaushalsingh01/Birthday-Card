@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Birthday Automation Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎂 Birthday Automation</h1>
+
+        <div class="sub">
+            Manage your friends' birthdays. The system automatically sends reminder emails.
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+
+        {% for category,message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+
+        {% endif %}
+        {% endwith %}
+
+        <div class="card-panel">
+
+            <h2>➕ Add Friend</h2>
+
+            <form method="POST" action="{{ url_for('main.create_friend') }}" class="form-row">
+
+                <input type="text" name="name" placeholder="Friend Name" required>
+
+                <input type="date" name="dob" required>
+
+                <button type="submit">
+                    Add Friend
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="card-panel">
+
+            <h2>📋 Friends</h2>
+
+            {% if friends %}
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Next Birthday</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for friend in friends %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>{{ friend.name }}</strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ friend.dob }}
+
+                            </td>
+
+                            <td>
+
+                                {{ friend.next_birthday }}
+
+                                {% if friend.is_today %}
+                                <span class="badge-birthday">
+                                    🎉 TODAY
+                                </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td style="text-align:right;">
+
+                                <a href="{{ url_for('main.generate_card', friend_id=friend.id) }}" class="btn-icon"
+                                    target="_blank" title="Generate Card">
+
+                                    🎴
+
+                                </a>
+
+                                <a href="{{ url_for('main.remove_friend', friend_id=friend.id) }}"
+                                    onclick="return confirm('Delete {{ friend.name }}?')" class="btn-icon danger"
+                                    title="Delete">
+
+                                    🗑️
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h2>📭</h2>
+
+                <p>No friends added yet.</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div style="text-align:center;color:#94a3b8;font-size:.9rem;">
+
+            ⏰ Birthday reminders run every day at <strong>9:00 AM</strong>
+
+            <br><br>
+
+            Notifications are sent to
+
+            <strong>{{ admin_email }}</strong>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
