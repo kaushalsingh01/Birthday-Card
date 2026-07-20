@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>🎂 Scratch & Wish - Birthday Card</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/birthday_card.css') }}">
+</head>
+
+<body>
+
+    <div class="card-container">
+        <div class="card">
+            <h1>🎈 Happy Birthday!</h1>
+            <p class="sub-title">Scratch the card to make a wish ✨</p>
+
+            <div class="scratch-wrapper" id="scratchWrapper">
+                <div class="hidden-message">
+                    <span class="big-icon">🌟</span>
+                    <span class="reveal-text">Make a Wish!</span>
+                    <span class="hint">Scratch the gold to reveal</span>
+                </div>
+                <canvas id="scratchCanvas" width="400" height="300"></canvas>
+            </div>
+
+            <div class="progress-area">
+                <span style="font-size:1.2rem;">🪙</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="wishModal">
+        <div class="modal-box" id="modalBox">
+            <span class="emoji-big">🕯️</span>
+            <h2>Make a Wish!</h2>
+            <p id="modalPrompt">
+                What's your biggest wish this year, <strong>Friend</strong>?<br />
+                <small style="color:#999;">👇 Tap the box below to type</small>
+            </p>
+
+            <!-- Wrapper makes tapping easier -->
+            <div class="input-wrapper" id="inputWrapper">
+                <input type="text" id="wishInput" placeholder="e.g. Travel the world 🌍" maxlength="100"
+                    inputmode="text" autocomplete="off" />
+            </div>
+
+            <button class="btn-primary" id="submitWishBtn">✨ Grant My Wish ✨</button>
+
+            <div class="wish-display" id="wishDisplay">
+                💫 Your wish: <br /><span id="wishTextContent"></span>
+            </div>
+
+            <div class="gift-reveal" id="giftReveal">
+                <div class="gift-label">🎁 And your real gift from me is...</div>
+                <div class="gift-text" id="giftText">Dinner on me!</div>
+            </div>
+
+            <button class="btn-secondary" id="copyWishBtn" style="display:none;">📋 Copy Wish to Clipboard</button>
+        </div>
+    </div>
+    <div id="birthday-data" data-name="{{ friend_name }}" hidden>
+    </div>
+    <script src="{{ url_for('static', filename='js/birthday_card.js') }}"></script>
+</body>
+
+</html>
